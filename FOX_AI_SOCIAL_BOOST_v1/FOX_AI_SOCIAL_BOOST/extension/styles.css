@@ -1,0 +1,27 @@
+#fox-ai-panel {
+  position: fixed; top: 76px; right: 16px; width: 360px; max-height: calc(100vh - 100px);
+  z-index: 2147483647; display: none; flex-direction: column; color: #edf4f7;
+  background: #101820; border: 1px solid #35c98b; border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.45); font: 13px/1.45 Arial,sans-serif;
+}
+#fox-ai-panel.fox-open { display: flex; }
+#fox-ai-panel * { box-sizing: border-box; }
+#fox-ai-panel .fox-head { display:flex; justify-content:space-between; align-items:center; padding:14px 16px; background:#182631; border-radius:14px 14px 0 0; }
+#fox-ai-panel .fox-head strong { display:block; color:#35c98b; font-size:14px; letter-spacing:.4px; }
+#fox-ai-panel .fox-head small { display:block; color:#b8c8d0; margin-top:3px; }
+#fox-ai-panel button { cursor:pointer; border:0; border-radius:8px; padding:9px 11px; font-weight:700; background:#35c98b; color:#08140f; }
+#fox-ai-panel button:disabled { opacity:.45; cursor:not-allowed; }
+#fox-ai-panel #fox-close { background:transparent; color:#fff; font-size:23px; padding:0 5px; }
+#fox-ai-panel .fox-body { overflow:auto; padding:14px; }
+#fox-ai-panel label { display:block; color:#b8c8d0; font-weight:700; margin:10px 0 5px; }
+#fox-ai-panel input, #fox-ai-panel textarea { width:100%; background:#182631; color:#edf4f7; border:1px solid #344b58; border-radius:7px; padding:9px; font:12px/1.45 Arial,sans-serif; resize:vertical; }
+#fox-ai-panel .fox-inline { display:flex; gap:7px; }
+#fox-ai-panel .fox-inline input { flex:1; min-width:0; }
+#fox-ai-panel .fox-secondary { background:#2b414d; color:#edf4f7; }
+#fox-ai-panel .fox-actions { display:flex; gap:7px; margin-top:12px; }
+#fox-ai-panel .fox-actions button { flex:1; font-size:11px; }
+#fox-ai-panel .fox-status { margin-top:8px; color:#35c98b; font-size:11px; }
+#fox-ai-panel .fox-status.fox-error { color:#ff9a9a; }
+#fox-ai-panel .fox-result { white-space:pre-wrap; overflow-wrap:anywhere; background:#182631; border:1px solid #344b58; border-radius:8px; padding:10px; min-height:54px; max-height:190px; overflow:auto; color:#edf4f7; font-size:12px; }
+#fox-ai-panel .fox-apply { width:100%; margin-top:10px; }
+#fox-ai-panel .fox-note { color:#a9bac2; font-size:10px; margin:10px 0 0; }

@@ -1,0 +1,20 @@
+chrome.action.onClicked.addListener(async (tab) => {
+  if (tab.id) chrome.tabs.sendMessage(tab.id, { type: "FOX_TOGGLE_PANEL" });
+});
+
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message?.type === "FOX_GET_TRENDS") {
+    (async () => {
+      try {
+        const url = "https://trends.google.com/trending/rss?geo=BR";
+        const response = await fetch(url, { headers: { "Accept": "application/rss+xml, application/xml, text/xml" } });
+        if (!response.ok) throw new Error(`Google Trends respondeu HTTP ${response.status}`);
+        const xml = await response.text();
+        sendResponse({ ok: true, xml });
+      } catch (error) {
+        sendResponse({ ok: false, error: String(error) });
+      }
+    })();
+    return true;
+  }
+});
